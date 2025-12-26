@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  # The FHE Compiler / Inference Service
+  helios-fhe:
+    build: .
+    platform: linux/amd64
+    container_name: helios_fhe_service
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./checkpoints:/app/checkpoints
+      - ./deploy:/app/deploy
+      - ./results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FHE_BITS=4
+      - OMP_NUM_THREADS=1
+    command: python src/deploy/concrete_compiler.py checkpoints/fhe_native.ckpt

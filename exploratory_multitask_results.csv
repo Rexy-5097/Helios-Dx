@@ -1,0 +1,4 @@
+dataset,classical_acc,hybrid_acc,delta
+pneumoniamnist,0.8349,0.8381,0.0032
+pathmnist,NaN,NaN,NaN
+organamnist,NaN,NaN,NaN

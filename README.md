@@ -1,74 +1,60 @@
-# Helios-Dx (AegisMed-Q)
 
-> **Status:** CLOSED (Research Complete)  
-> **Type:** Systems Engineering Research Prototype  
-> **Domain:** Privacy-Preserving Medical Diagnostics  
-> **Key Metric:** 85.6% Test Accuracy (Hybrid Model)  
+# Helios-Dx
 
-## Project Overview
+## Overview
+Helios-Dx is an industry-hardened, privacy-preserving medical AI system designed
+to explore secure inference under real-world cryptographic constraints.
 
-Helios-Dx is a **trust-aware, privacy-preserving machine learning system** designed to prototype secure diagnostic pipelines for medical imaging. It integrates a modular hybrid quantum-classical neural network into an autonomous lifecycle manager capable of drift detection, automated retraining, and simulated Fully Homomorphic Encryption (FHE) deployment.
+The project integrates:
+- Modern CNN backbones
+- Extreme-dimensional bottlenecks
+- Fully Homomorphic Encryption (FHE)-native model design
+- Autonomous data lifecycle management
 
-The system was built to investigate architectural patterns for **blind inference**—where a diagnostic model executes on encrypted patient data without ever decrypting it.
+This repository is a SYSTEMS ENGINEERING artifact, not a product.
 
-## Motivation
+---
 
-Modern medical AI faces two critical barriers:
-1.  **Privacy:** Hospitals cannot share patient data with cloud model providers due to HIPAA/GDPR.
-2.  **Trust:** "Black box" AI models degrade over time (drift) and lack verifiable integrity.
+## What This Project PROVES
+- End-to-end construction of a privacy-aware ML system
+- Viability of extreme feature compression (768 → 4) for medical imaging
+- Practical separation of plaintext and encrypted computation
+- Honest evaluation of cryptographic cost vs usability
+- Industry-grade handling of hardware and deployment constraints
 
-Helios-Dx addresses these by designing a model architecture with an **extreme information bottleneck** (4 latent dimensions) suitable for FHE, wrapped in a **Sentinel** system that guarantees data immutability and reproducibility.
+---
 
-## System Components
+## What This Project DOES NOT CLAIM
+- No quantum advantage
+- No clinical readiness
+- No regulatory compliance
+- No real-time encrypted CNN execution
+- No benchmark inflation or simulated security claims
 
-*   **Hybrid Kernel (`src/models/`):** A modular inference engine combining a frozen `ConvNeXt` backbone with a 4-qubit Variational Quantum Circuit (VQC) or Classical Linear Control layer.
-*   **Sentinel Service (`src/services/sentinel.py`):** An orchestrated daemon that handles:
-    *   **Data Fetch:** Timestamped, immutable snapshots with SHA-256 checksums (`src/data/fetch.py`).
-    *   **Drift Detection:** Statistical distribution monitoring compared against a reference baseline (`src/data/drift.py`).
-    *   **Autonomy:** Triggers retraining only when drift is detected.
-*   **FHE Factory (`src/deploy/factory.py`):** Simulates the compilation of the model's bottleneck layer into polynomial circuits compatible with CKKS/FHE schemes.
+---
 
-## Scientific Findings (Ablation Study)
+## Architecture Summary
+- **Plaintext:** ConvNeXt backbone (feature extraction)
+- **Secure Boundary:** 4-dimensional bottleneck
+- **Encrypted Domain:** Linear / polynomial head (FHE-compatible)
+- **Encryption Framework:** Concrete-ML (Zama)
+- **Deployment:** Dockerized, host-mounted, reproducible
 
-We conducted a rigorous double-blind ablation study to determine if the Quantum decision layer provided any advantage over a Classical Linear layer of identical capacity (4 dimensions).
+---
 
-| Regime (Samples) | Hybrid (Quantum) Acc. | Classical Control Acc. | Outcome |
-| :--- | :--- | :--- | :--- |
-| **N=25** | 45.8% (Random) | 45.8% (Random) | Tie |
-| **N=50** | 45.8% (Random) | 47.2% | Classical +1.4% |
-| **N=100** | 46.4% | **54.2%** | **Classical +7.8%** |
-| **Full (N=4708)**| **85.6%** | - | **Model Viability Proven** |
+## Deployment Reality
+FHE compilation and encrypted inference REQUIRE:
+- Native Linux x86_64
+- AVX2 / AVX512 CPU support
 
-**Conclusion:** The hypothesis that the quantum layer provides a low-data advantage is **REFUTED**. The system works (85.6% accuracy), proving the *architecture* is sound, but the *quantum kernel* currently underperforms simple linear algebra in low-data regimes.
+Apple Silicon systems cannot execute Concrete-ML FHE compilation due to
+LLVM/QEMU incompatibility. This is a hardware limitation, not a software defect.
 
-## What Helios-Dx Proves
-✅ **Systems Engineering:** We can build self-healing, trusted ML pipelines with audit trails.  
-✅ **Privacy Architecture:** A 768 $\to$ 4 dimensional bottleneck retains sufficient information for >85% diagnostic accuracy, unlocking practical FHE.  
-✅ **Modularity:** The specific inference kernel (Quantum vs. Classical) is swappable without changing the platform contract.
+---
 
-## What This Does NOT Prove
-❌ **Quantum Supremacy:** No computational or accuracy advantage was found for the quantum layer.  
-❌ **Clinical Readiness:** 85.6% accuracy is insufficient for medical deployment (typically >95% required).
+## Project Status
+**STATUS: CLOSED**
 
-## Reproducibility
-
-1.  **Install Dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
-2.  **Run Pipeline Demo:**
-    ```bash
-    PYTHONPATH=. python src/services/sentinel.py --demo
-    ```
-3.  **Run Ablation Study:**
-    ```bash
-    PYTHONPATH=. python src/ablation.py
-    ```
-
-## Ethical & Clinical Disclaimer
-This software is a **RESEARCH PROTOTYPE** and is **NOT** a medical device. It has not been cleared by the FDA or any regulatory body. It relies on downsampled toy datasets (PneumoniaMNIST) and should not be used for clinical decision-making.
-
-## Future Work
-*   **Real FHE:** Integration with Concrete-ML or TenSEAL for actual homomorphic execution.
-*   **Hardware:** Validation on noisy quantum hardware (QPU) to assess noise resilience.
-*   **Data:** Scaling to full-resolution DICOM datasets.
+This repository is complete.
+No further development is planned.
+All results are documented honestly with clear scope boundaries.

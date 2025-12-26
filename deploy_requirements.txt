@@ -1,0 +1,7 @@
+
+# Minimal requirements for FHE Deployment
+pytorch-lightning
+pydicom
+numpy
+torchvision
+# concrete-ml is pre-installed in the base image

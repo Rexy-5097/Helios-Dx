@@ -1,0 +1,18 @@
+
+.git
+.venv
+.DS_Store
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore Data & Artifacts (Mounted at runtime)
+data/
+results/
+checkpoints/
+deploy/fhe_artifacts/
+
+# Ignore Documentation
+docs/
+*.md
