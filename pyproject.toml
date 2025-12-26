@@ -1,0 +1,30 @@
+[project]
+name = "helios-dx"
+version = "1.0.0"
+description = "Controlled evaluation of hybrid quantum-classical medical AI under FHE privacy limits."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Soumyadeb Tripathy"}
+]
+keywords = [
+    "quantum-machine-learning",
+    "medical-imaging",
+    "fully-homomorphic-encryption",
+    "privacy-preserving-ml",
+    "systems-engineering",
+    "research-artifact"
+]
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10"
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
