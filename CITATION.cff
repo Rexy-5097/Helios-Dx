@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Tripathy"
+    given-names: "Soumyadeb"
+title: "Helios-Dx: Controlled Evaluation of Hybrid Quantum–Classical Medical Models"
+version: 1.0.0
+date-released: 2025-12-26
+url: "https://github.com/Rexy-5097/Helios-Dx"
+abstract: >
+  This repository presents a controlled evaluation of hybrid quantum–classical
+  neural networks for medical imaging. The work reports null results for quantum
+  advantage, investigates noise resilience, and demonstrates privacy-preserving
+  inference design using fully homomorphic encryption.
+license: "MIT"
+keywords:
+  - quantum-machine-learning
+  - medical-imaging
+  - fully-homomorphic-encryption
+  - privacy-preserving-ml
+  - benchmark
