@@ -1,0 +1,7 @@
+
+**Title:** Noise Sensitivity and Deployment Constraints of Variational Quantum Neural Networks in Hybrid Medical Imaging Pipelines
+
+**Abstract:**
+This paper presents a controlled evaluation of hybrid quantum-classical neural networks within a privacy-preserving medical imaging pipeline. We investigate the claim that Variational Quantum Circuits (VQCs) offer superior robustness to noise compared to classical counterparts when used as transfer learning heads on pretrained Convolutional Neural Networks (CNNs). Using a frozen ConvNeXt-Tiny backbone and the PneumoniaMNIST dataset, we benchmark a 4-qubit VQC against a capacity-matched classical linear classifier under simulated depolarizing noise and classical weight perturbation, respectively. Our results demonstrate a null hypothesis confirmation: both architectures maintain high accuracy (>84%) under moderate noise ($\sigma, p \le 0.05$), with no statistically significant advantage observed for the quantum architecture. Furthermore, we evaluate the system's deployment viability using Fully Homomorphic Encryption (FHE), identifying critical trade-offs between feature dimensionality and encrypted inference latency. We conclude that while widely claimed quantum advantages in robustness or accuracy remain elusive for standard medical transfer learning tasks, the structural integration of VQCs within FHE-compliant pipelines is architecturally feasible. This work serves as a reproducible systems baseline for future hybrid quantum-medical applications.
+
+**(Word Count: ~160)**
